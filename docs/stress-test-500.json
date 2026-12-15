@@ -1,0 +1,62 @@
+{
+  "startedAt": "2026-12-12T21:31:53.160Z",
+  "base": "http://localhost:3000",
+  "targetClients": 500,
+  "concurrency": 50,
+  "phases": {
+    "join": {
+      "total": 500,
+      "connected": 500,
+      "durationMs": 2184,
+      "joinP50Ms": 40.03,
+      "joinP95Ms": 326.93,
+      "joinMaxMs": 363,
+      "connectP50Ms": 98.33,
+      "connectP95Ms": 384.36,
+      "connectMaxMs": 440
+    },
+    "answers": {
+      "total": 500,
+      "accepted": 500,
+      "durationMs": 1502,
+      "p50Ms": 26.71,
+      "p95Ms": 378.24,
+      "maxMs": 379
+    },
+    "serverAtPeak": {
+      "rssMb": 124,
+      "heapUsedMb": 42,
+      "sockets": {
+        "admin": 1,
+        "screens": 0,
+        "play": 500
+      }
+    },
+    "results": {
+      "participants": 500,
+      "leaderboardTop3": [
+        {
+          "rank": 1,
+          "nickname": "Стрес 001",
+          "score": 1000
+        },
+        {
+          "rank": 2,
+          "nickname": "Стрес 002",
+          "score": 1000
+        },
+        {
+          "rank": 3,
+          "nickname": "Стрес 003",
+          "score": 1000
+        }
+      ],
+      "csvBytes": 30131
+    }
+  },
+  "success": true,
+  "notes": [
+    "Тестът е от един компютър по loopback. Не замества тест на реалната Wi-Fi мрежа и 500 физически устройства."
+  ],
+  "finishedAt": "2026-12-12T21:31:58.369Z"
+}

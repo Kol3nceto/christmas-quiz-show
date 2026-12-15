@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#06112a" />
+    <meta name="description" content="Администраторски панел за коледната училищна викторина." />
+    <title>Админ панел · Коледно шоу</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/shared.css?v=20261213-2" />
+    <link rel="stylesheet" href="/admin.css?v=20261213-2" />
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#adminMain">Към съдържанието</a>
+    <canvas class="snow-canvas admin-snow" data-snow aria-hidden="true"></canvas>
+
+    <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+      <div class="login-art">
+        <div class="login-art-glow" aria-hidden="true"></div>
+        <a class="login-brand" href="/play" aria-label="Към играта">
+          <span class="login-brand-mark" aria-hidden="true">❄</span>
+          <span>
+            <strong>Коледно шоу</strong>
+            <small>Коледна училищна викторина</small>
+          </span>
+        </a>
+        <div class="login-message">
+          <span class="eyebrow">Зад кулисите</span>
+          <h1>Цялото шоу.<br /><span class="gold-text">Един бутон.</span></h1>
+          <p>
+            Въпроси, медия, таймери, отговори и класиране — всичко се управлява оттук, локално и сигурно.
+          </p>
+          <div class="login-features">
+            <div><span>01</span> Създайте викторината и качете видеата предварително.</div>
+            <div><span>02</span> Отворете лобито и покажете QR кода на проектора.</div>
+            <div><span>03</span> Водете играта на живо пред 500 ученици.</div>
+          </div>
+        </div>
+        <div class="login-footer">
+          <span>❄ Локална мрежа</span>
+          <span>Без външни услуги</span>
+        </div>
+      </div>
+
+      <div class="login-panel-wrap">
+        <div class="login-panel">
+          <div class="login-panel-mark" aria-hidden="true">✦</div>
+          <span class="eyebrow">Администрация</span>
+          <h2 id="loginTitle">Вход в панела</h2>
+          <p class="login-hint">Въведете паролата от файла <code>.env</code>. Само домакинът има достъп.</p>
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="field">
+              <label for="adminPassword">Администраторска парола</label>
+              <div class="password-wrap">
+                <input
+                  id="adminPassword"
+                  class="input"
+                  type="password"
+                  autocomplete="current-password"
+                  minlength="10"
+                  placeholder="••••••••••••"
+                  required
+                />
+                <button id="togglePassword" class="password-toggle" type="button" aria-label="Покажи паролата">
+                  <span aria-hidden="true">◉</span>
+                </button>
+              </div>
+            </div>
+            <div id="loginError" class="form-error" role="alert" hidden></div>
+            <button id="loginSubmit" class="btn btn-gold login-submit" type="submit">
+              Влез в панела
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <div class="login-note">
+            <span aria-hidden="true">🔒</span>
+            <span>Сесията е защитена с HttpOnly бисквитка и се съхранява в локалната SQLite база.</span>
+          </div>
+        </div>
+        <p class="login-bottom">Коледно шоу · работи без интернет по време на събитието</p>
+      </div>
+    </section>
+
+    <div id="adminShell" class="admin-shell" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="sidebar-logo" aria-hidden="true">❄</span>
+          <div>
+            <strong>Коледно шоу</strong>
+            <small>Контролен панел</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Основна навигация">
+          <button class="nav-item is-active" type="button" data-nav="quizzes">
+            <span class="nav-icon" aria-hidden="true">▦</span>
+            <span class="nav-copy"><strong>Викторини</strong><small>Въпроси и медия</small></span>
+          </button>
+          <button class="nav-item" type="button" data-nav="live">
+            <span class="nav-icon" aria-hidden="true">◉</span>
+            <span class="nav-copy"><strong>На живо</strong><small>Управление на играта</small></span>
+            <span id="navLiveDot" class="nav-live-dot" hidden></span>
+          </button>
+          <button class="nav-item" type="button" data-nav="results">
+            <span class="nav-icon" aria-hidden="true">🏆</span>
+            <span class="nav-copy"><strong>Резултати</strong><small>Класиране и CSV</small></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-screen-card">
+          <span class="screen-card-icon" aria-hidden="true">▣</span>
+          <strong>Проекторен екран</strong>
+          <p>Отворете екрана в отделен прозорец и го сложете на цял екран.</p>
+          <button class="btn btn-ghost btn-sm sidebar-screen-btn" id="openScreenSidebar" type="button">
+            Отвори проектора
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div id="sidebarConnection" class="socket-status is-connecting" role="status">
+            <span class="socket-dot" aria-hidden="true"></span>
+            <span id="sidebarConnectionText">Свързване…</span>
+          </div>
+          <button id="logoutBtn" class="logout-btn" type="button">
+            <span aria-hidden="true">↪</span> Изход
+          </button>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-title">
+            <span class="topbar-eyebrow">Коледно училищно шоу</span>
+            <h1 id="topbarTitle">Викторини</h1>
+          </div>
+          <div class="topbar-actions">
+            <span id="topbarLivePill" class="pill" hidden>
+              <span class="dot" aria-hidden="true"></span>
+              <span id="topbarLiveText">Няма активна игра</span>
+            </span>
+            <button id="openScreenTop" class="btn btn-blue btn-sm" type="button">
+              <span aria-hidden="true">▣</span> Проектор
+            </button>
+          </div>
+        </header>
+
+        <main id="adminMain" class="admin-main" tabindex="-1">
+          <div id="appLoader" class="app-loader" hidden>
+            <div class="spinner spinner-lg" aria-hidden="true"></div>
+            <span>Зареждаме панела…</span>
+          </div>
+
+          <section id="view-quizzes" class="view">
+            <div class="view-heading">
+              <div>
+                <span class="eyebrow">Съдържание</span>
+                <h2>Викторини</h2>
+                <p>Създайте въпросите, качете медията и подредете шоуто преди първия звънец.</p>
+              </div>
+              <button id="newQuizBtn" class="btn btn-gold" type="button">
+                <span aria-hidden="true">＋</span> Нова викторина
+              </button>
+            </div>
+            <div id="quizGrid" class="quiz-grid"></div>
+            <div id="quizEditor" class="quiz-editor" hidden></div>
+          </section>
+
+          <section id="view-live" class="view" hidden>
+            <div class="view-heading">
+              <div>
+                <span class="eyebrow">Режисура</span>
+                <h2>На живо</h2>
+                <p>Всички промени по сцената се изпращат мигновено към проектора и телефоните.</p>
+              </div>
+              <button id="refreshLiveBtn" class="btn btn-ghost btn-sm" type="button">Обнови</button>
+            </div>
+            <div id="liveContent"></div>
+          </section>
+
+          <section id="view-results" class="view" hidden>
+            <div class="view-heading">
+              <div>
+                <span class="eyebrow">След шоуто</span>
+                <h2>Резултати</h2>
+                <p>Прегледайте класирането, изтеглете CSV за Excel и запазете данните от събитието.</p>
+              </div>
+              <button id="refreshResultsBtn" class="btn btn-ghost btn-sm" type="button">Обнови</button>
+            </div>
+            <div id="resultsContent"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="modalRoot" class="modal-root" hidden></div>
+    <div id="toast" class="admin-toast" role="status" aria-live="polite" hidden></div>
+
+    <noscript>
+      <div class="noscript">Администраторският панел изисква JavaScript.</div>
+    </noscript>
+
+    <script src="/snow.js" defer></script>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

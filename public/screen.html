@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030914" />
+    <meta name="description" content="Проекторен екран на коледната училищна викторина." />
+    <title>Проектор · Коледно шоу</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/shared.css?v=20261213-2" />
+    <link rel="stylesheet" href="/screen.css?v=20261213-2" />
+  </head>
+  <body class="screen-body">
+    <a class="skip-link" href="#screenMain">Към въпросите</a>
+    <div class="screen-viewport">
+      <div id="stage" class="stage" data-theme="aurora" data-scene="idle">
+        <canvas class="snow-canvas stage-snow" data-snow aria-hidden="true"></canvas>
+        <div class="stage-bg" aria-hidden="true"></div>
+        <div class="stage-frame-line" aria-hidden="true"></div>
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="stage-ornaments" aria-hidden="true">
+          <span class="ornament ornament-a">✦</span>
+          <span class="ornament ornament-b">❄</span>
+          <span class="ornament ornament-c">✧</span>
+        </div>
+
+        <header class="projector-header">
+          <div class="projector-brand">
+            <span class="projector-logo" aria-hidden="true">❄</span>
+            <div class="projector-brand-copy">
+              <strong>КОЛЕДНО ШОУ</strong>
+              <small id="screenEventName">Училищна викторина</small>
+            </div>
+          </div>
+          <div class="projector-header-right">
+            <span id="screenStateBadge" class="projector-state">Изчакване</span>
+            <span id="connectionIndicator" class="projector-connection is-live" title="Връзка със сървъра">
+              <span class="projector-connection-dot" aria-hidden="true"></span>
+              <span id="connectionLabel">На линия</span>
+            </span>
+            <button id="fullscreenBtn" class="projector-icon-btn" type="button" title="На цял екран" aria-label="На цял екран">
+              <span aria-hidden="true">⛶</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="screenMain" class="screen-main" tabindex="-1">
+          <section class="scene loading-scene">
+            <div class="spinner spinner-xl" aria-hidden="true"></div>
+            <p>Зареждаме коледната сцена…</p>
+          </section>
+        </main>
+
+        <footer class="projector-footer">
+          <span id="footerLeft">Коледно шоу · локална игра</span>
+          <span id="footerRight">Изчакваме домакина</span>
+        </footer>
+
+        <div id="pauseOverlay" class="stage-overlay pause-stage-overlay" hidden>
+          <div class="pause-panel">
+            <div class="pause-symbol" aria-hidden="true">⏸</div>
+            <h2>Пауза</h2>
+            <p>Домакинът спря часовника. Играта продължава след миг.</p>
+          </div>
+        </div>
+
+        <div id="mediaPrompt" class="media-prompt" hidden>
+          <button id="mediaPromptBtn" class="btn btn-gold" type="button">
+            <span aria-hidden="true">🔊</span> Включи звука
+          </button>
+          <span>Браузърът спря автоматичното аудио.</span>
+        </div>
+
+        <div id="connectionOverlay" class="stage-overlay connection-stage-overlay" hidden>
+          <div class="connection-panel">
+            <div class="spinner" aria-hidden="true"></div>
+            <div>
+              <strong>Възстановяваме връзката…</strong>
+              <span>Екранът ще се обнови автоматично.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorOverlay" class="stage-overlay error-stage-overlay" hidden>
+          <div class="error-panel">
+            <div class="error-symbol" aria-hidden="true">⚡</div>
+            <h2>Няма връзка със сървъра</h2>
+            <p>Проверете Wi-Fi мрежата на компютъра с проектора. Не затваряйте страницата.</p>
+            <button id="errorRetryBtn" class="btn btn-gold" type="button">Опитай отново</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">За да покажете викторината, включете JavaScript.</div>
+    </noscript>
+
+    <script src="/snow.js" defer></script>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/screen.js" defer></script>
+  </body>
+</html>

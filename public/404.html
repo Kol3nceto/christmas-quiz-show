@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Страницата не е намерена · Коледно шоу</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/shared.css?v=20261213-2" />
+    <style>
+      body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+      .not-found {
+        max-width: 620px; text-align: center; padding: 48px 32px;
+        background: rgba(8, 21, 48, .82); border: 1px solid rgba(240, 194, 94, .3);
+        border-radius: 28px; box-shadow: 0 30px 90px rgba(0, 0, 0, .45);
+      }
+      .not-found .code { font-size: clamp(56px, 12vw, 110px); color: var(--gold); line-height: 1; }
+      .not-found h1 { margin: 12px 0; font-size: clamp(24px, 5vw, 38px); }
+      .not-found p { color: var(--muted); line-height: 1.7; }
+      .links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+      .links a {
+        padding: 12px 20px; border-radius: 12px; text-decoration: none;
+        background: var(--gold); color: #14100a; font-weight: 800;
+      }
+      .links a.secondary { background: transparent; border: 1px solid var(--line); color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <main class="not-found">
+      <div class="code">404</div>
+      <h1>Изгубихме се в снежната вихрушка</h1>
+      <p>Тази страница не съществува. Проверете адреса или се върнете към играта.</p>
+      <div class="links">
+        <a href="/play">Към играта</a>
+        <a class="secondary" href="/admin">Админ панел</a>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	reverse_proxy app:3000 {
+		# Socket.IO и видео streaming: без буфериране
+		flush_interval -1
+	}
+}

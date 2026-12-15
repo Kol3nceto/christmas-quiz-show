@@ -1,0 +1,17 @@
+node_modules
+.env
+.env.*
+!.env.example
+data
+uploads
+logs
+stress-results
+screenshots
+docs/stress-test-500.json
+.git
+.gitignore
+README.md
+LICENSE
+christmas-quiz-show-source.zip
+npm-debug.log*
+*.log
